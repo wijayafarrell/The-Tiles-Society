@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Admin – The Tiles Society</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F8F1E7;--navy:#173B58;--coral:#D98682;--green:#356B53;--line:#e4d8c5;--card:#fcf8f1;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--navy);font:300 16px/1.5 Jost,system-ui,sans-serif}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.top img{height:42px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:500 .8rem Jost;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.s{padding:6px 14px;font-size:.72rem}.btn.g{background:var(--green)}.btn.o{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.login{max-width:380px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
+.login img{height:64px;margin-bottom:10px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:var(--navy);margin-top:10px}
+.err{color:#b3433f;min-height:1.4em;margin-top:8px;font-size:.9rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.stat small{color:#5d7186;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+.stat b{display:block;font:500 1.7rem 'Playfair Display',serif}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.bar{display:flex;gap:10px;margin-bottom:12px}.bar input,.bar select{margin:0}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:720px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem}
+th{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.tag{padding:2px 10px;border-radius:999px;font-size:.75rem;background:#e4efe9;color:var(--green)}.tag.HOLD{background:#f6ecd0;color:#8a6a10}.tag.EXPIRED,.tag.CANCELLED,.tag.maintenance{background:#f3e2df;color:#a8453f}
+.hide{display:none!important}
+</style></head><body>
+<div id="lg" class="login hide"><img src="logo.png" alt="The Tiles Society"><h2 style="font-size:1.4rem">Masuk Admin</h2>
+<form id="lf"><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Kata sandi" autocomplete="current-password" required>
+<div class="err" id="er"></div><button class="btn" style="width:100%">Masuk</button></form></div>
+
+<div id="app" class="wrap hide">
+<div class="top"><img src="logo.png" alt=""><div><span id="nm" style="margin-right:12px"></span><button class="btn s o" id="out">Keluar</button></div></div>
+<div class="stats"><div class="stat"><small>Reservasi hari ini</small><b id="s1">–</b></div><div class="stat"><small>Reservasi mendatang</small><b id="s2">–</b></div><div class="stat"><small>Pendapatan bulan ini</small><b id="s3">–</b></div></div>
+<div class="tabs"><button class="btn s" id="t1">Reservasi</button><button class="btn s o" id="t2">Meja</button></div>
+<div id="p1"><div class="bar"><input id="q" placeholder="Cari nama atau nomor WhatsApp"><select id="f"><option value="">Semua status</option><option>CONFIRMED</option><option>HOLD</option><option>EXPIRED</option><option>CANCELLED</option></select></div>
+<div class="scroll"><table><thead><tr><th>Jadwal (WIB)</th><th>Meja</th><th>Pelanggan</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="rb"></tbody></table></div></div>
+<div id="p2" class="hide"><div class="scroll"><table><thead><tr><th>Meja</th><th>Jenis</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const sb=supabase.createClient("https://zgafbquktxzititdtkih.supabase.co","sb_publishable_z0AzaEEMfMGF0TTfnPRQbA_Le4h_PAD");
+const $=id=>document.getElementById(id),rp=n=>"Rp"+Number(n).toLocaleString("id-ID");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const J=d=>new Date(d).toLocaleDateString("sv-SE",{timeZone:"Asia/Jakarta"});
+const L=(d,o)=>new Date(d).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",...o});
+let R=[];
+function login(msg){$("app").classList.add("hide");$("lg").classList.remove("hide");$("er").textContent=msg||""}
+$("lf").onsubmit=async e=>{e.preventDefault();$("er").textContent="";
+ const{error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+ if(error){$("er").textContent="Email atau kata sandi salah.";return}enter()};
+$("out").onclick=async()=>{await sb.auth.signOut();login()};
+async function enter(){
+ const{data,error}=await sb.from("admins").select("name").limit(1);
+ if(error||!data||!data.length){await sb.auth.signOut();login("Akun ini belum terdaftar sebagai admin.");return}
+ $("nm").textContent=data[0].name;$("lg").classList.add("hide");$("app").classList.remove("hide");load()}
+async function load(){
+ const[r,p,t]=await Promise.all([sb.from("reservations").select("*,tables(name)").order("start_at",{ascending:false}).limit(300),
+  sb.from("payments").select("gross_amount,paid_at").eq("status","PAID"),sb.from("tables").select("*").order("id")]);
+ R=r.data||[];const now=new Date(),td=J(now),mo=td.slice(0,7);
+ $("s1").textContent=R.filter(x=>x.status==="CONFIRMED"&&J(x.start_at)===td).length;
+ $("s2").textContent=R.filter(x=>x.status==="CONFIRMED"&&new Date(x.start_at)>now).length;
+ $("s3").textContent=rp((p.data||[]).filter(x=>x.paid_at&&J(x.paid_at).slice(0,7)===mo).reduce((a,x)=>a+x.gross_amount,0));
+ rows();
+ $("tb").innerHTML=(t.data||[]).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.type}</td><td><span class="tag ${x.status}">${x.status}</span></td>
+ <td><button class="btn s o" data-id="${x.id}" data-s="${x.status==="aktif"?"maintenance":"aktif"}">${x.status==="aktif"?"Nonaktifkan (maintenance)":"Aktifkan"}</button></td></tr>`).join("");
+ document.querySelectorAll("#tb button").forEach(b=>b.onclick=async()=>{b.disabled=true;await sb.from("tables").update({status:b.dataset.s}).eq("id",b.dataset.id);load()})}
+function rows(){
+ const q=$("q").value.toLowerCase(),f=$("f").value;
+ $("rb").innerHTML=R.filter(x=>(!f||x.status===f)&&(!q||x.customer_name.toLowerCase().includes(q)||x.customer_phone.includes(q))).map(x=>{
+  const hp=x.customer_phone.replace(/^\+/,"").replace(/^0/,"62");
+  const msg=`Halo ${x.customer_name}, terima kasih telah melakukan reservasi di The Tiles Society.\n\nBerikut detail reservasi Anda:\n\nTanggal: ${L(x.start_at,{dateStyle:"full"})}\nJam: ${L(x.start_at,{timeStyle:"short"})} – ${L(x.end_at,{timeStyle:"short"})}\nMeja: ${x.tables?.name||""}\nDurasi: ${x.duration_hours} jam\nTotal Pembayaran: ${rp(x.total_amount)}\n\nTerima kasih dan sampai bertemu di The Tiles Society!`;
+  return `<tr><td>${L(x.start_at,{dateStyle:"medium",timeStyle:"short"})}<br><small>${x.duration_hours} jam</small></td><td>${esc(x.tables?.name)}</td><td>${esc(x.customer_name)}<br><small>${esc(x.customer_phone)}</small></td><td>${rp(x.total_amount)}</td><td><span class="tag ${x.status}">${x.status}</span></td>
+  <td><a class="btn s g" target="_blank" rel="noopener" href="https://wa.me/${hp}?text=${encodeURIComponent(msg)}">WhatsApp</a></td></tr>`}).join("")||'<tr><td colspan="6">Belum ada reservasi.</td></tr>'}
+$("q").oninput=$("f").onchange=rows;
+$("t1").onclick=()=>{$("p1").classList.remove("hide");$("p2").classList.add("hide");$("t1").classList.remove("o");$("t2").classList.add("o")};
+$("t2").onclick=()=>{$("p2").classList.remove("hide");$("p1").classList.add("hide");$("t2").classList.remove("o");$("t1").classList.add("o")};
+sb.auth.getSession().then(({data})=>data.session?enter():login());
+</script></body></html>

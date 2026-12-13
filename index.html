@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>The Tiles Society – Mahjong Club Bandung</title>
+<meta name="claude:search" content="Website reservasi The Tiles Society, mahjong club di Bandung. Pelanggan memilih tanggal lewat kalender, lalu meja otomatis atau manual, jam, durasi, dan melihat total harga dalam beberapa halaman. Tampilan krem hangat yang elegan dengan logo asli.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F8F1E7;--navy:#173B58;--coral:#D98682;--green:#356B53;--line:#e4d8c5;--card:#fcf8f1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--cream);color:var(--navy);font:300 17px/1.65 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;margin:0;line-height:1.2}
+h2{font-size:2.3rem;text-align:center}
+h2 em,h1 em{font-style:italic;color:var(--coral)}
+.eyebrow{display:block;text-align:center;letter-spacing:.32em;text-transform:uppercase;font:500 .74rem Jost,sans-serif;color:var(--green);margin-bottom:10px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.sub{text-align:center;color:#5d7186;margin:8px auto 30px;max-width:460px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--cream);border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+header img{height:46px;display:block}
+nav a{color:var(--navy);text-decoration:none;margin-left:22px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:14px 32px;font:500 .8rem Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.alt{background:var(--green)}.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.hero{text-align:center;padding:40px 0 56px}
+.hero img{width:min(420px,86%)}
+.hero p{max-width:420px;margin:6px auto 28px;font-size:1.15rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 16px;text-align:center}
+.card h3{font-size:1.3rem}
+.card .p{font:italic 500 1.3rem 'Playfair Display',serif;margin:6px 0 0;color:var(--green)}
+.card small{color:#5d7186}
+table{width:100%;border-collapse:collapse;max-width:420px;margin:0 auto}
+td{padding:9px 0;border-bottom:1px solid var(--line)}td+td{text-align:right;font-weight:400}
+.alt-bg{background:#f2e9d9}
+/* flow */
+#flow{min-height:80vh;padding:28px 0 60px}
+.prog{display:flex;gap:6px;max-width:420px;margin:0 auto 6px}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}.prog i.on{background:var(--coral)}
+.stepno{text-align:center;font:500 .72rem Jost;letter-spacing:.28em;text-transform:uppercase;color:#5d7186;margin-bottom:22px}
+.panel{max-width:520px;margin:0 auto}
+.panel h2{font-size:2rem;margin-bottom:6px}
+.nav2{display:flex;gap:10px;justify-content:space-between;max-width:520px;margin:28px auto 0}
+.nav2 .btn{flex:1;text-align:center}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:22px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-h b{font:500 1.35rem 'Playfair Display',serif}
+.cal-h button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--navy);font-size:1.1rem;cursor:pointer}
+.cal-h button:disabled{opacity:.3;cursor:not-allowed}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cg .dw{font:500 .7rem Jost;letter-spacing:.1em;text-transform:uppercase;color:var(--green);padding:6px 0}
+.cg button{aspect-ratio:1;border:0;border-radius:50%;background:transparent;color:var(--navy);font:400 1rem Jost;cursor:pointer}
+.cg button:hover:not(:disabled){background:#efe3cf}
+.cg button:disabled{color:#c4b9a6;cursor:not-allowed}
+.cg button.td{box-shadow:inset 0 0 0 1.5px var(--coral)}
+.cg button.on{background:var(--navy);color:#fff;box-shadow:none}
+.legend{text-align:center;font-size:.85rem;color:#5d7186;margin-top:12px}
+.pick{margin-top:16px;text-align:center;font:italic 500 1.2rem 'Playfair Display',serif;min-height:1.9em}
+.tc{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;font:inherit;color:var(--navy);cursor:pointer}
+.tc b{font:500 1.15rem 'Playfair Display',serif;display:block}
+.tc small{color:#5d7186}.tc .s{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:500}
+.tc.on{border-color:var(--navy);background:#fff}
+.tc:disabled{opacity:.5;cursor:not-allowed}.tc:disabled .s{color:var(--coral)}
+.grp{font:500 .72rem Jost;letter-spacing:.26em;text-transform:uppercase;color:var(--green);margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--navy);background:transparent;color:var(--navy);border-radius:999px;padding:10px 18px;font:400 1rem Jost;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff}
+.chip:disabled{border-color:var(--line);color:#b9b0a1;text-decoration:line-through;cursor:not-allowed}
+.tot{margin-top:20px;text-align:center;font:italic 500 1.6rem 'Playfair Display',serif;min-height:1.6em}
+label{display:block;font:500 .72rem Jost;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin:16px 0 6px}
+input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--navy)}
+.hint{color:#5d7186;font-size:.88rem;margin-top:6px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:20px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sum div:last-child{border:0;font:500 1.3rem 'Playfair Display',serif;padding-top:12px}
+.note{background:#f3e2df;border-radius:12px;padding:14px;font-size:.92rem;margin-top:16px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:9}
+footer{text-align:center;padding:32px 20px 90px;border-top:1px solid var(--line);color:#5d7186;font-size:.9rem}
+.hide{display:none!important}
+@media(max-width:560px){nav a:nth-child(n+3){display:none}h2{font-size:1.85rem}.grid{gap:10px}}
+</style></head><body>
+<header><div class="wrap"><a href="#beranda"><img src="logo.png" alt="The Tiles Society"></a>
+<nav><a href="#harga">Harga</a><a href="#tanggal">Reservasi</a><a href="#kontak">Kontak</a></nav></div></header>
+
+<div id="home">
+<div class="wrap hero" id="beranda"><img src="logo.png" alt="The Tiles Society – Mahjong Club">
+<div style="height:24px"></div>
+<a class="btn" href="#tanggal">Reservasi Sekarang</a></div>
+
+<section id="harga" class="alt-bg"><div class="wrap">
+<span class="eyebrow">Meja &amp; Harga</span><h2>Tersedia <em>2 pilihan</em> meja</h2><p class="sub">Harga per jam. Pembayaran penuh saat reservasi.</p>
+<div class="grid">
+<div class="card"><h3>Meja Otomatis</h3><div class="p"><span id="pA">Rp80.000</span> / jam</div><small>3 meja tersedia</small></div>
+<div class="card"><h3>Meja Manual</h3><div class="p"><span id="pM">Rp40.000</span> / jam</div><small>2 meja tersedia</small></div></div>
+<h3 style="text-align:center;margin:44px 0 12px;font-size:1.6rem">Jam Operasional</h3>
+<table><tr><td>Senin</td><td>Tutup</td></tr><tr><td>Selasa – Kamis</td><td>15.00 – 22.00</td></tr><tr><td>Jumat – Sabtu</td><td>13.00 – 23.00</td></tr><tr><td>Minggu</td><td>11.00 – 22.00</td></tr></table></div></section>
+
+
+
+<section id="kontak"><div class="wrap" style="text-align:center"><span class="eyebrow">Kontak</span><h2>Kunjungi <em>kami</em></h2>
+<p class="sub">Jl. Cibadak 205 (Cibadak 2 arah), Bandung</p>
+<a class="btn alt" href="https://wa.me/6281224048709?text=Halo%20The%20Tiles%20Society%2C%20saya%20ingin%20bertanya%20mengenai%20reservasi%20meja%20Mahjong." target="_blank" rel="noopener">Hubungi via WhatsApp</a>
+<p style="margin-top:16px"><a style="color:var(--navy)" href="https://www.google.com/maps/search/?api=1&query=Jl.+Cibadak+205+Bandung" target="_blank" rel="noopener">Buka di Google Maps</a></p></div></section>
+</div>
+
+<main id="flow" class="hide"><div class="wrap"><div class="prog" id="prog"></div><div class="stepno" id="sn"></div><div id="stage"></div></div></main>
+<footer>© The Tiles Society – Mahjong Club · Jl. Cibadak 205, Bandung · +62 812-2404-8709</footer>
+<a class="fab" href="https://wa.me/6281224048709?text=Halo%20The%20Tiles%20Society%2C%20saya%20ingin%20bertanya%20mengenai%20reservasi%20meja%20Mahjong." target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.300 0 .5l-.4.600-.3.300c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2 1.300 2.300 1.400.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.100.1.700-.1 1.300z"/></svg></a>
+
+<script>
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0");
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const SB="https://zgafbquktxzititdtkih.supabase.co",KEY="sb_publishable_z0AzaEEMfMGF0TTfnPRQbA_Le4h_PAD";
+const api=async(p,o={})=>{const r=await fetch(SB+"/rest/v1/"+p,{...o,headers:{apikey:KEY,"Content-Type":"application/json"}});if(!r.ok)throw new Error(r.status);return r.json()};
+let H={},T=[],PR={A:80000,M:40000},CLOSED=new Set();const ST=["tanggal","meja","jam","data","bayar"];
+const todayKey=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Jakarta"});
+const jktHour=()=>+new Date().toLocaleString("en-GB",{timeZone:"Asia/Jakarta",hour:"2-digit",hourCycle:"h23"});
+async function init(){
+ const[tb,oh,cl,bs]=await Promise.all([api("tables?select=id,code,name,type,status&order=id"),api("operating_hours?select=*"),api("special_closures?select=closure_date"),api("business_settings?select=key,value")]);
+ T=tb.map(t=>[t.code,t.name,t.type==="otomatis"?"A":"M",t.id,t.status]);
+ oh.forEach(o=>{if(o.is_open)H[o.day_of_week]=[parseInt(o.open_time),parseInt(o.close_time)]});
+ cl.forEach(c=>CLOSED.add(c.closure_date));
+ bs.forEach(b=>{if(b.key==="price_otomatis")PR.A=+b.value;if(b.key==="price_manual")PR.M=+b.value});
+ [["pA",PR.A],["pM",PR.M]].forEach(([i,v])=>{if($(i))$(i).textContent=rp(v)})}
+async function loadAvail(d){const rows=await api("rpc/get_availability",{method:"POST",body:JSON.stringify({p_date:d})});
+ return new Set(rows.map(r=>{const t=T.find(x=>x[3]===r.o_table_id);return t?t[0]+"-"+r.o_hour:""}))}
+const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+let s={},now=new Date(),cal={y:now.getFullYear(),m:now.getMonth()};
+const key=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const free=(t,h)=>{const tb=T.find(x=>x[0]===t);if(!tb||tb[4]!=="aktif")return false;if(s.avail&&s.avail.has(t+"-"+h))return false;if(s.date===todayKey&&h<=jktHour())return false;return true};
+const freeCount=t=>{let n=0;for(let h=s.open;h<s.close;h++)if(free(t,h))n++;return n};
+const tgl=()=>new Date(s.date+"T00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const price=()=>PR[s.t[2]]*s.n;
+const nav=(back,next,label)=>`<div class="nav2"><a class="btn ghost" href="#${back}">Kembali</a><button class="btn" id="nx" disabled>${label||"Lanjut"}</button></div>`;
+const go=h=>location.hash=h;
+function enable(ok){const b=$("nx");if(b)b.disabled=!ok}
+
+function vTanggal(){
+ const mn=cal.y*12+cal.m,cur=today.getFullYear()*12+today.getMonth();
+ const first=(new Date(cal.y,cal.m,1).getDay()+6)%7,days=new Date(cal.y,cal.m+1,0).getDate();
+ let g=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<div class="dw">${x}</div>`).join("")+"<span></span>".repeat(first);
+ for(let d=1;d<=days;d++){const dt=new Date(cal.y,cal.m,d),dow=dt.getDay(),k=key(cal.y,cal.m,d);
+  const off=dt<today||!H[dow]||CLOSED.has(k)||dt>new Date(today.getTime()+90*864e5);
+  g+=`<button data-d="${k}" class="${k===s.date?"on":""} ${+dt==+today?"td":""}" ${off?"disabled":""}>${d}</button>`}
+ $("stage").innerHTML=`<div class="panel"><span class="eyebrow">Langkah 1</span><h2>Pilih <em>tanggal</em></h2>
+ <div class="cal"><div class="cal-h"><button id="pv" ${mn<=cur?"disabled":""} aria-label="Bulan sebelumnya">‹</button><b>${BLN[cal.m]} ${cal.y}</b><button id="nxm" ${mn>=cur+3?"disabled":""} aria-label="Bulan berikutnya">›</button></div><div class="cg">${g}</div>
+ <div class="legend">Hari Senin tutup</div></div>
+ <div class="pick" id="pk">${s.date?tgl():""}</div></div>${nav("beranda",0)}`;
+ $("pv").onclick=()=>{cal.m--;if(cal.m<0){cal.m=11;cal.y--}vTanggal()};
+ $("nxm").onclick=()=>{cal.m++;if(cal.m>11){cal.m=0;cal.y++}vTanggal()};
+ document.querySelectorAll(".cg button").forEach(b=>b.onclick=async()=>{
+  if(s.date!==b.dataset.d){s={date:b.dataset.d}}
+  enable(false);$("pk").textContent="Memeriksa ketersediaan…";
+  try{s.avail=await loadAvail(s.date)}catch(e){$("pk").textContent="Gagal memuat ketersediaan. Coba lagi.";return}
+  const dow=new Date(s.date+"T00:00").getDay();[s.open,s.close]=H[dow];
+  document.querySelectorAll(".cg button").forEach(x=>x.classList.toggle("on",x===b));
+  $("pk").textContent=tgl()+` · buka ${pad(s.open)}.00–${pad(s.close)}.00`;enable(true)});
+ $("nx").onclick=()=>go("meja");enable(!!s.date)}
+
+function vMeja(){
+ const card=t=>{const n=freeCount(t[0]);return `<button class="tc ${s.t&&s.t[0]===t[0]?"on":""}" data-t="${t[0]}" ${n?"":"disabled"}><span><b>Meja ${t[1]}</b><small>${rp(PR[t[2]])} per jam</small></span><span class="s">${n?"Tersedia":"Penuh"}</span></button>`};
+ $("stage").innerHTML=`<div class="panel"><span class="eyebrow">Langkah 2</span><h2>Pilih <em>meja</em></h2><p class="sub" style="margin:6px 0 0;text-align:left">${tgl()}</p>
+ <div class="grp">Meja Otomatis</div>${T.filter(t=>t[2]=="A").map(card).join("")}
+ <div class="grp">Meja Manual</div>${T.filter(t=>t[2]=="M").map(card).join("")}</div>${nav("tanggal",0)}`;
+ document.querySelectorAll(".tc").forEach(b=>b.onclick=()=>{s.t=T.find(t=>t[0]===b.dataset.t);s.h=null;s.n=null;
+  document.querySelectorAll(".tc").forEach(x=>x.classList.toggle("on",x===b));enable(true)});
+ $("nx").onclick=()=>go("jam");enable(!!s.t)}
+
+function vJam(){
+ $("stage").innerHTML=`<div class="panel"><span class="eyebrow">Langkah 3</span><h2>Jam &amp; <em>durasi</em></h2><p class="sub" style="margin:6px 0 0;text-align:left">Meja ${s.t[1]} · ${tgl()}</p>
+ <div class="grp">Jam mulai</div><div class="chips" id="hr"></div>
+ <div class="grp">Durasi bermain</div><div class="chips" id="du"></div><div class="tot" id="tt"></div></div>${nav("meja",0)}`;
+ const hr=$("hr");
+ for(let h=s.open;h<s.close;h++){const b=document.createElement("button");b.className="chip"+(s.h===h?" on":"");b.textContent=pad(h)+".00";b.disabled=!free(s.t[0],h);
+  b.onclick=()=>{s.h=h;s.n=null;[...hr.children].forEach(x=>x.classList.toggle("on",x===b));durs()};hr.appendChild(b)}
+ function durs(){const du=$("du");du.innerHTML="";$("tt").textContent="";enable(false);
+  if(!s.h){du.innerHTML='<span class="hint">Pilih jam mulai dulu.</span>';return}
+  for(let n=1;n<=4;n++){let ok=s.h+n<=s.close;for(let i=0;i<n&&ok;i++)if(!free(s.t[0],s.h+i))ok=false;
+   const b=document.createElement("button");b.className="chip"+(s.n===n?" on":"");b.textContent=n+" jam";b.disabled=!ok;
+   b.onclick=()=>{s.n=n;[...du.children].forEach(x=>x.classList.toggle("on",x===b));show()};du.appendChild(b)}
+  if(s.n)show()}
+ function show(){$("tt").textContent=`${pad(s.h)}.00 – ${pad(s.h+s.n)}.00 · ${rp(price())}`;enable(true)}
+ durs();$("nx").onclick=()=>go("data")}
+
+function vData(){
+ $("stage").innerHTML=`<div class="panel"><span class="eyebrow">Langkah 4</span><h2>Data <em>Anda</em></h2><p class="sub" style="margin:6px 0 0;text-align:left">Tanpa akun, cukup dua isian ini.</p>
+ <label for="nm">Nama lengkap</label><input id="nm" autocomplete="name" value="${s.nm||""}">
+ <label for="hp">Nomor WhatsApp aktif</label><input id="hp" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxx" value="${s.hp||""}">
+ <div class="hint">Konfirmasi reservasi dikirim ke nomor ini.</div>
+ <label for="em">Email (opsional)</label><input id="em" type="email" autocomplete="email" value="${s.em||""}"></div>${nav("jam",0)}`;
+ const chk=()=>{s.nm=$("nm").value.trim();s.hp=$("hp").value.replace(/[\s-]/g,"");s.em=$("em").value.trim();
+  enable(s.nm.length>1&&/^(\+?62|0)8\d{7,12}$/.test(s.hp))};
+ ["nm","hp","em"].forEach(i=>$(i).oninput=chk);chk();$("nx").onclick=()=>go("bayar")}
+
+function vBayar(){
+ $("stage").innerHTML=`<div class="panel"><span class="eyebrow">Langkah 5</span><h2>Ringkasan &amp; <em>pembayaran</em></h2>
+ <div class="sum"><div><span>Nama</span><span>${s.nm.replace(/</g,"&lt;")}</span></div><div><span>WhatsApp</span><span>${s.hp.replace(/</g,"&lt;")}</span></div><div><span>Tanggal</span><span>${tgl()}</span></div>
+ <div><span>Meja</span><span>${s.t[1]}</span></div><div><span>Jam</span><span>${pad(s.h)}.00 – ${pad(s.h+s.n)}.00 (${s.n} jam)</span></div>
+ <div><span>Total</span><span>${rp(price())}</span></div></div>
+ <div class="note hide" id="nt">Pembayaran QRIS akan aktif setelah payment gateway tersambung. Untuk saat ini ketersediaan masih contoh dan reservasi belum tersimpan.</div></div>${nav("data",0,"Bayar dengan QRIS")}`;
+ enable(true);$("nx").onclick=()=>$("nt").classList.remove("hide")}
+
+const V=[vTanggal,vMeja,vJam,vData,vBayar];
+function route(){
+ const h=location.hash.slice(1),i=ST.indexOf(h);
+ if(i<0){$("flow").classList.add("hide");$("home").classList.remove("hide");
+  const el=h&&$(h);if(el)el.scrollIntoView();else window.scrollTo(0,0);return}
+ const need=[1,s.date,s.t&&s.date,s.n&&s.t,s.nm&&s.hp&&s.n];
+ if(i>0&&!need[i]){location.replace("#"+ST[Math.max(0,need.findIndex((v,k)=>k>0&&!v)-1)]);return}
+ $("home").classList.add("hide");$("flow").classList.remove("hide");window.scrollTo(0,0);
+ $("prog").innerHTML=ST.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("");$("sn").textContent=`Langkah ${i+1} dari 5`;
+ V[i]()}
+window.addEventListener("hashchange",route);init().catch(()=>document.body.insertAdjacentHTML("afterbegin",'<div class="note" style="text-align:center;margin:0">Data belum bisa dimuat. Muat ulang halaman.</div>')).finally(route);
+</script></body></html>
